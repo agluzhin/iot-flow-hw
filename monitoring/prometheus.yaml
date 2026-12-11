@@ -1,0 +1,27 @@
+configmapReload:
+  prometheus:
+    image: {tag: v0.82.2}
+server:
+  image: {tag: v3.4.0}
+  persistentVolume: {enabled: false}
+  retention: 1d
+  global:
+    scrape_interval: 5s
+    evaluation_interval: 5s
+  resources: {requests: {cpu: 50m, memory: 160Mi}}
+alertmanager:
+  enabled: true
+  persistence: {enabled: false}
+prometheus-pushgateway: {enabled: false}
+prometheus-node-exporter: {enabled: false}
+kube-state-metrics: {enabled: true}
+serverFiles:
+  alerting_rules.yml:
+    groups:
+    - name: flow
+      rules:
+      - alert: FlowAnomalyBurst
+        expr: sum(increase(flow_anomalies_total[1m])) > 5
+        labels: {severity: warning}
+        annotations:
+          summary: Более пяти аномалий за минуту

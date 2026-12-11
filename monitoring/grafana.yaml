@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: grafana-provision}
+data:
+  datasource.yaml: |
+    apiVersion: 1
+    datasources:
+    - {name: Prometheus, uid: flow-prom, type: prometheus, access: proxy, url: 'http://mon-prometheus-server', isDefault: true}
+  providers.yaml: |
+    apiVersion: 1
+    providers:
+    - name: flow
+      type: file
+      options: {path: /dashboards}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: grafana}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: flow-grafana}}
+  template:
+    metadata: {labels: {app: flow-grafana}}
+    spec:
+      containers:
+      - name: grafana
+        image: grafana/grafana:12.0.0
+        env:
+        - {name: GF_AUTH_ANONYMOUS_ENABLED, value: "true"}
+        - {name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Viewer}
+        - {name: GF_ANALYTICS_REPORTING_ENABLED, value: "false"}
+        - {name: GF_SECURITY_ADMIN_PASSWORD, valueFrom: {secretKeyRef: {name: grafana-admin, key: password}}}
+        ports: [{name: http, containerPort: 3000}]
+        readinessProbe: {httpGet: {path: /api/health, port: http}, periodSeconds: 5}
+        resources: {requests: {cpu: 25m, memory: 100Mi}}
+        volumeMounts:
+        - {name: config, mountPath: /etc/grafana/provisioning/datasources/datasource.yaml, subPath: datasource.yaml}
+        - {name: config, mountPath: /etc/grafana/provisioning/dashboards/providers.yaml, subPath: providers.yaml}
+        - {name: dashboards, mountPath: /dashboards}
+      volumes:
+      - {name: config, configMap: {name: grafana-provision}}
+      - {name: dashboards, configMap: {name: flow-dashboards}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: grafana}
+spec:
+  selector: {app: flow-grafana}
+  ports: [{port: 3000, targetPort: http}]

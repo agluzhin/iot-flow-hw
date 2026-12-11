@@ -1,0 +1,16 @@
+architecture: standalone
+auth: {enabled: false}
+global:
+  security: {allowInsecureImages: true}
+image: {registry: docker.io, repository: library/redis, tag: 7.4.2-alpine}
+master:
+  kind: Deployment
+  command: [redis-server]
+  args: ["--save", "", "--appendonly", "no", "--maxmemory", "64mb", "--maxmemory-policy", "volatile-lru"]
+  persistence: {enabled: false}
+  readinessProbe: {enabled: false}
+  livenessProbe: {enabled: false}
+  customReadinessProbe: {tcpSocket: {port: 6379}, periodSeconds: 3}
+  resources:
+    requests: {cpu: 80m, memory: 32Mi}
+    limits: {cpu: "1", memory: 128Mi}
