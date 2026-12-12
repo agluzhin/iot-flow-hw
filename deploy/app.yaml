@@ -25,7 +25,7 @@ spec:
         envFrom: [{configMapRef: {name: flow-settings}}]
         ports: [{name: http, containerPort: 8080}]
         resources:
-          requests: {cpu: 45m, memory: 24Mi}
+          requests: {cpu: 52m, memory: 24Mi}
           limits: {cpu: "1", memory: 96Mi}
         readinessProbe: {httpGet: {path: /ready, port: http}, periodSeconds: 3}
         securityContext: {runAsNonRoot: true, runAsUser: 65532, allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: ["ALL"]}}

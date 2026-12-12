@@ -5,6 +5,7 @@ profile=flowlab
 minikube start -p "$profile" --cpus=2 --memory=4096mb --driver=docker --kubernetes-version=v1.34.0
 minikube -p "$profile" addons enable metrics-server
 minikube -p "$profile" addons enable ingress
+kubectl --context "$profile" -n ingress-nginx rollout status deploy/ingress-nginx-controller --timeout=6m
 kub=(kubectl --context "$profile" -n flow)
 helmctx=(--kube-context "$profile" -n flow)
 kubectl --context "$profile" create namespace flow --dry-run=client -o yaml | kubectl --context "$profile" apply -f -
