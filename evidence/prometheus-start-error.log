@@ -1,0 +1,1 @@
+time=2026-12-11T12:41:27.849Z level=ERROR source=main.go:631 msg="Error loading config (--config.file=/etc/config/prometheus.yml)" file=/etc/config/prometheus.yml err="parsing YAML file /etc/config/prometheus.yml: global scrape timeout greater than scrape interval"

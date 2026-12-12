@@ -1,0 +1,5 @@
+configmap/flow-settings unchanged (server dry run)
+deployment.apps/flow unchanged (server dry run)
+service/flow unchanged (server dry run)
+ingress.networking.k8s.io/flow unchanged (server dry run)
+horizontalpodautoscaler.autoscaling/flow unchanged (server dry run)

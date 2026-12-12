@@ -1,0 +1,26 @@
+[
+  {
+    "url": "http://10.244.0.18:8080/metrics",
+    "health": "up",
+    "last": "2026-12-11T12:46:27.892739087Z",
+    "pod": "flow-55db9576b9-r7csd"
+  },
+  {
+    "url": "http://10.244.0.19:8080/metrics",
+    "health": "up",
+    "last": "2026-12-11T12:46:27.664770128Z",
+    "pod": "flow-55db9576b9-7tsvh"
+  },
+  {
+    "url": "http://10.244.0.16:8080/metrics",
+    "health": "up",
+    "last": "2026-12-11T12:46:26.421805096Z",
+    "pod": "flow-55db9576b9-6bszq"
+  },
+  {
+    "url": "http://10.244.0.17:8080/metrics",
+    "health": "up",
+    "last": "2026-12-11T12:46:25.344193804Z",
+    "pod": "flow-55db9576b9-c8jcx"
+  }
+]

@@ -1,0 +1,16 @@
+Checking /etc/config/prometheus.yml
+  SUCCESS: 4 rule files found
+ SUCCESS: /etc/config/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/config/recording_rules.yml
+  SUCCESS: 0 rules found
+
+Checking /etc/config/alerting_rules.yml
+  SUCCESS: 1 rules found
+
+Checking /etc/config/rules
+  SUCCESS: 0 rules found
+
+Checking /etc/config/alerts
+  SUCCESS: 0 rules found
+

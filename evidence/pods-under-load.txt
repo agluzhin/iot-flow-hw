@@ -1,0 +1,10 @@
+NAME                                      READY   STATUS    RESTARTS   AGE     IP            NODE      NOMINATED NODE   READINESS GATES
+flow-55db9576b9-6bszq                     1/1     Running   0          3m10s   10.244.0.16   flowlab   <none>           <none>
+flow-55db9576b9-7tsvh                     1/1     Running   0          26s     10.244.0.19   flowlab   <none>           <none>
+flow-55db9576b9-c8jcx                     1/1     Running   0          3m9s    10.244.0.17   flowlab   <none>           <none>
+flow-55db9576b9-r7csd                     1/1     Running   0          26s     10.244.0.18   flowlab   <none>           <none>
+flow-redis-master-767d99f78c-bhm82        1/1     Running   0          5m43s   10.244.0.3    flowlab   <none>           <none>
+grafana-958d5dbb5-lj87b                   1/1     Running   0          5m42s   10.244.0.10   flowlab   <none>           <none>
+mon-alertmanager-0                        1/1     Running   0          5m42s   10.244.0.8    flowlab   <none>           <none>
+mon-kube-state-metrics-58bc8b447d-kjdvn   1/1     Running   0          5m42s   10.244.0.5    flowlab   <none>           <none>
+mon-prometheus-server-586d577b5c-977xz    2/2     Running   0          4m56s   10.244.0.14   flowlab   <none>           <none>

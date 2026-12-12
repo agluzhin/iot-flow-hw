@@ -1,0 +1,14 @@
+$ minikube status -p flowlab
+flowlab
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+$ kubectl get nodes -o wide
+NAME      STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME
+flowlab   Ready    control-plane   87s   v1.34.0   192.168.58.2   <none>        Ubuntu 22.04.5 LTS   6.10.14-linuxkit   docker://28.4.0
+
+$ docker inspect flowlab --format 'vCPU={{.HostConfig.NanoCpus}} (nanoCPU)  RAM={{.HostConfig.Memory}} bytes'
+vCPU=2000000000 (nanoCPU)  RAM=4294967296 bytes

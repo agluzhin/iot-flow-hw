@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "2"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"flow","namespace":"flow"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"flow"}},"template":{"metadata":{"annotations":{"prometheus.io/port":"8080","prometheus.io/scrape":"true"},"labels":{"app":"flow"}},"spec":{"containers":[{"envFrom":[{"configMapRef":{"name":"flow-settings"}}],"image":"flow-go:1.0","imagePullPolicy":"IfNotPresent","name":"flow","ports":[{"containerPort":8080,"name":"http"}],"readinessProbe":{"httpGet":{"path":"/ready","port":"http"},"periodSeconds":3},"resources":{"limits":{"cpu":"1","memory":"96Mi"},"requests":{"cpu":"52m","memory":"24Mi"}},"securityContext":{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true,"runAsNonRoot":true,"runAsUser":65532}}]}}}}
+  creationTimestamp: "2026-12-11T12:40:46Z"
+  generation: 3
+  name: flow
+  namespace: flow
+  resourceVersion: "1088"
+  uid: 4e038378-a9eb-4ee9-9599-bff6902155ea
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: flow
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        prometheus.io/port: "8080"
+        prometheus.io/scrape: "true"
+      labels:
+        app: flow
+    spec:
+      containers:
+      - envFrom:
+        - configMapRef:
+            name: flow-settings
+        image: flow-go:1.0
+        imagePullPolicy: IfNotPresent
+        name: flow
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /ready
+            port: http
+            scheme: HTTP
+          periodSeconds: 3
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: "1"
+            memory: 96Mi
+          requests:
+            cpu: 52m
+            memory: 24Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65532
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 2
+  conditions:
+  - lastTransitionTime: "2026-12-11T12:43:03Z"
+    lastUpdateTime: "2026-12-11T12:43:03Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  - lastTransitionTime: "2026-12-11T12:40:46Z"
+    lastUpdateTime: "2026-12-11T12:43:19Z"
+    message: ReplicaSet "flow-55db9576b9" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  observedGeneration: 3
+  readyReplicas: 2
+  replicas: 2
+  updatedReplicas: 2

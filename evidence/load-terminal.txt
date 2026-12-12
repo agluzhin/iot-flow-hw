@@ -1,0 +1,5 @@
+$ python3 -c 'import json;from pathlib import Path
+for p in sorted(Path("evidence").glob("cluster-*.json")):
+ d=json.loads(p.read_text());print(p.name, "HTTP",d["responses"],"RPS",round(d["successful_rps"],2),"p95",d["p95_ms"],"ms","p99",d["p99_ms"],"ms")'
+cluster-1100.json HTTP {'200': 82500} RPS 1100.0 p95 1.186 ms p99 2.595 ms
+cluster-500.json HTTP {'200': 150000} RPS 500.0 p95 2.057 ms p99 3.515 ms

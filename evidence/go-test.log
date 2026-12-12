@@ -1,0 +1,7 @@
+=== RUN   TestWindow
+--- PASS: TestWindow (0.00s)
+=== RUN   TestBoundaries
+--- PASS: TestBoundaries (0.00s)
+PASS
+ok  	mephi.local/flow	1.571s
+?   	mephi.local/flow/cmd/drive	[no test files]

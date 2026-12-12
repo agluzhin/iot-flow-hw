@@ -1,0 +1,14 @@
+{
+  "seed": 731,
+  "warmup": 50,
+  "n": 2000,
+  "TP": 26,
+  "FN": 0,
+  "FP": 48,
+  "TN": 1926,
+  "forecast_within_10pct": 0.987,
+  "mape": 0.0189183121772162,
+  "fpr": 0.0243161094224924,
+  "recall": 1.0,
+  "independent_window_checks": 2000
+}

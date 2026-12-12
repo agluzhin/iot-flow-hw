@@ -1,0 +1,17 @@
+$ go version && wc -l main.go stats.go
+go version go1.25.5 darwin/arm64
+     233 main.go
+      53 stats.go
+     286 total
+
+$ docker image inspect flow-go:1.0 --format '{{.Os}}/{{.Architecture}}  {{.Size}} bytes  user={{.Config.User}}'
+linux/arm64  3546159 bytes  user=65532:65532
+
+$ cat evidence/go-test.log
+=== RUN   TestWindow
+--- PASS: TestWindow (0.00s)
+=== RUN   TestBoundaries
+--- PASS: TestBoundaries (0.00s)
+PASS
+ok  	mephi.local/flow	1.571s
+?   	mephi.local/flow/cmd/drive	[no test files]

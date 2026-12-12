@@ -1,0 +1,8 @@
+NAME                                      CPU(cores)   MEMORY(bytes)   
+flow-55db9576b9-6bszq                     61m          19Mi            
+flow-55db9576b9-c8jcx                     61m          23Mi            
+flow-redis-master-767d99f78c-bhm82        39m          9Mi             
+grafana-958d5dbb5-lj87b                   3m           170Mi           
+mon-alertmanager-0                        1m           19Mi            
+mon-kube-state-metrics-58bc8b447d-kjdvn   1m           19Mi            
+mon-prometheus-server-586d577b5c-977xz    12m          222Mi           

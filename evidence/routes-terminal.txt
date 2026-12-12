@@ -1,0 +1,21 @@
+$ kubectl -n flow get ingress,svc
+NAME                             CLASS   HOSTS       ADDRESS        PORTS   AGE
+ingress.networking.k8s.io/flow   nginx   flow.test   192.168.58.2   80      6m27s
+
+NAME                                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/flow                        ClusterIP   10.99.194.63    <none>        80/TCP     7m55s
+service/flow-redis-headless         ClusterIP   None            <none>        6379/TCP   7m57s
+service/flow-redis-master           ClusterIP   10.101.39.203   <none>        6379/TCP   7m57s
+service/grafana                     ClusterIP   10.110.227.10   <none>        3000/TCP   7m56s
+service/mon-alertmanager            ClusterIP   10.99.246.83    <none>        9093/TCP   7m56s
+service/mon-alertmanager-headless   ClusterIP   None            <none>        9093/TCP   7m56s
+service/mon-kube-state-metrics      ClusterIP   10.98.107.185   <none>        8080/TCP   7m56s
+service/mon-prometheus-server       ClusterIP   10.110.138.18   <none>        80/TCP     7m56s
+
+$ curl -fsSH 'Host: flow.test' 'http://127.0.0.1:18080/analyze?stream=63' | python3 -m json.tool
+{
+    "count": 50,
+    "forecast_rps": 993.4984199999999,
+    "sigma_rps": 35.64100012687072,
+    "mean_cpu": 42
+}

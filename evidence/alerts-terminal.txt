@@ -1,0 +1,9 @@
+$ cat evidence/alert-summary.txt
+FlowAnomalyBurst    active    2026-12-11T12:45:06.780Z
+Более пяти аномалий за минуту
+
+$ cat evidence/targets.txt
+up   http://10.244.0.18:8080/metrics   2026-12-11T12:46:27.892739087Z
+up   http://10.244.0.19:8080/metrics   2026-12-11T12:46:27.664770128Z
+up   http://10.244.0.16:8080/metrics   2026-12-11T12:46:26.421805096Z
+up   http://10.244.0.17:8080/metrics   2026-12-11T12:46:25.344193804Z

@@ -1,0 +1,10 @@
+$ kubectl -n flow exec deploy/flow-redis-master -- redis-cli CONFIG GET maxmemory maxmemory-policy
+maxmemory-policy
+volatile-lru
+maxmemory
+67108864
+
+$ cat evidence/cache-summary.txt
+Сценарий                 без кэша, мс    с кэшем, мс    снижение
+macOS / ApacheBench           0.568          0.462      18.75%
+Minikube / ClusterIP          0.324          0.182      43.69%

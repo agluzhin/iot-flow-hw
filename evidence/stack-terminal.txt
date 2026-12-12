@@ -1,0 +1,14 @@
+$ kubectl -n flow get deploy,sts
+NAME                                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/flow                     4/4     4            4           7m55s
+deployment.apps/flow-redis-master        1/1     1            1           7m57s
+deployment.apps/grafana                  1/1     1            1           7m56s
+deployment.apps/mon-kube-state-metrics   1/1     1            1           7m56s
+deployment.apps/mon-prometheus-server    1/1     1            1           7m56s
+
+NAME                                READY   AGE
+statefulset.apps/mon-alertmanager   1/1     7m56s
+
+$ helm -n flow list -q
+flow-redis
+mon

@@ -1,0 +1,18 @@
+$ head -17 evidence/pprof-top.txt
+File: flow
+Build ID: 7cf94c0c505e5854a226654b0672f01197304b2a
+Type: cpu
+Time: 2026-12-11 15:46:30 +03
+Duration: 25.04s, Total samples = 510ms ( 2.04%)
+Showing nodes accounting for 510ms, 100% of 510ms total
+      flat  flat%   sum%        cum   cum%
+     130ms 25.49% 25.49%      130ms 25.49%  internal/runtime/syscall.Syscall6
+      90ms 17.65% 43.14%       90ms 17.65%  runtime.futex
+      20ms  3.92% 47.06%       20ms  3.92%  encoding/json.checkValid
+      20ms  3.92% 50.98%       20ms  3.92%  runtime.memclrNoHeapPointers
+      10ms  1.96% 52.94%       10ms  1.96%  cmpbody
+      10ms  1.96% 54.90%       10ms  1.96%  compress/flate.matchLen (inline)
+      10ms  1.96% 56.86%       30ms  5.88%  encoding/json.(*decodeState).literalStore
+      10ms  1.96% 58.82%       10ms  1.96%  encoding/json.(*decodeState).rescanLiteral
+      10ms  1.96% 60.78%       10ms  1.96%  internal/abi.(*Type).Uncommon (inline)
+      10ms  1.96% 62.75%       10ms  1.96%  net.(*TCPConn).Read

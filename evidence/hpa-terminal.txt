@@ -1,0 +1,13 @@
+$ rg 'SuccessfulRescale|Deployment pods:' evidence/hpa-describe.txt
+Deployment pods:       5 current / 2 desired
+  Normal   SuccessfulRescale             9m54s                 horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             6m54s                 horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             114s                  horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             8s                    horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+
+$ awk -F, 'NR==1 || $2!=last{print;last=$2}' evidence/scaling.csv
+utc,ready,desired,cpu_percent,target_percent
+2026-12-11T12:45:01+00:00,2,2,1,70
+2026-12-11T12:46:03+00:00,4,4,117,70
+2026-12-11T12:51:03+00:00,5,5,81,70
+2026-12-11T12:52:50+00:00,2,2,26,70

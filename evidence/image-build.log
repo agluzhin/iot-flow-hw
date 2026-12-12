@@ -1,0 +1,50 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 288B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.25.5-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 76B done
+#3 DONE 0.0s
+
+#4 [build 1/6] FROM docker.io/library/golang:1.25.5-alpine@sha256:ac09a5f469f307e5da71e766b0bd59c9c49ea460a528cc3e6686513d64a6f1fb
+#4 resolve docker.io/library/golang:1.25.5-alpine@sha256:ac09a5f469f307e5da71e766b0bd59c9c49ea460a528cc3e6686513d64a6f1fb done
+#4 DONE 0.0s
+
+#5 [build 2/6] WORKDIR /src
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 13.01kB 0.5s done
+#6 DONE 0.5s
+
+#7 [build 3/6] COPY go.mod go.sum ./
+#7 DONE 0.0s
+
+#8 [build 4/6] RUN go mod download
+#8 DONE 5.7s
+
+#9 [build 5/6] COPY *.go ./
+#9 DONE 0.1s
+
+#10 [build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /flow .
+#10 DONE 6.6s
+
+#11 [stage-1 1/1] COPY --from=build /flow /flow
+#11 DONE 0.0s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.2s done
+#12 exporting manifest sha256:ecd5d1fbf60b38b447f813c13fe613dc9f6b1a4ad758896701224c3394480816
+#12 exporting manifest sha256:ecd5d1fbf60b38b447f813c13fe613dc9f6b1a4ad758896701224c3394480816 done
+#12 exporting config sha256:5d8195aeea749d138e1d2459d627268010308943b17f836cb6ec1907857ad946 done
+#12 exporting attestation manifest sha256:226663b5bd4d4943cd852f6e55cd2b2961193d9fa39de541131905fcd4aa1b8f done
+#12 exporting manifest list sha256:042752a15965ccc5b5d04367a64b4157acc0728f1dfcdb104d49db84cff65c78 done
+#12 naming to docker.io/library/flow-go:1.0 done
+#12 unpacking to docker.io/library/flow-go:1.0 0.0s done
+#12 DONE 0.3s
